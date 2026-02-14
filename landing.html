@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sankora - Academic AI Research Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E07A5F", // Terracotta
+                        secondary: "#F2CC8F", // Muted Sand/Gold
+                        "background-light": "#F4F1DE", // Sand/Cream
+                        "background-dark": "#0D0D0D", // Deep Black
+                        "surface-dark": "#1A1A1A", // Slightly lighter black for cards
+                        "surface-light": "#FFFFFF", // White for light mode cards
+                        "text-light": "#2D2A26", // Dark brown/black for text on light bg
+                        "text-dark": "#F4F1DE", // Sand/Cream for text on dark bg
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(224, 122, 95, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+<nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 dark:border-gray-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+<a class="flex items-center space-x-3 rtl:space-x-reverse" href="#">
+<span class="self-center text-2xl font-semibold whitespace-nowrap font-display tracking-tight text-gray-900 dark:text-white">Sankora</span>
+</a>
+<div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+<button class="text-gray-900 dark:text-white hover:text-primary font-medium rounded-lg text-sm px-4 py-2 text-center mr-2 transition-colors" type="button">Log in</button>
+<button class="text-white bg-primary hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-orange-300 font-medium rounded-full text-sm px-6 py-2.5 text-center transition-all shadow-lg shadow-primary/30" type="button">Get Started</button>
+<button aria-controls="navbar-sticky" aria-expanded="false" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" data-collapse-toggle="navbar-sticky" type="button">
+<span class="sr-only">Open main menu</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="none" viewBox="0 0 17 14" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 1h15M1 7h15M1 13h15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+<ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 dark:border-gray-700">
+<li>
+<a aria-current="page" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary transition-colors" href="#">Features</a>
+</li>
+<li>
+<a class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary transition-colors" href="#">Pricing</a>
+</li>
+<li>
+<a class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary transition-colors" href="#">Resources</a>
+</li>
+<li>
+<a class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary transition-colors" href="#">Community</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-background-dark text-white">
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] pointer-events-none"></div>
+<div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[128px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-800/50 backdrop-blur-sm mb-8">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-medium text-gray-300 tracking-wide uppercase">Introducing Version 2.0</span>
+</div>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-semibold mb-6 tracking-tight leading-tight">
+                    Your Thesis, <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary text-glow">Perfected by AI.</span>
+</h1>
+<p class="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed font-light">
+                    Sankora accelerates your academic research. From hypothesis to defense, leverage advanced AI to structure, write, and refine your master's or doctoral thesis.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center mb-16">
+<button class="px-8 py-4 bg-primary text-white font-medium rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(224,122,95,0.4)] flex items-center justify-center gap-2">
+                        Start Researching
+                        <span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-transparent border border-gray-600 text-white font-medium rounded-full hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-icons-round">play_circle</span>
+                        Watch Demo
+                    </button>
+</div>
+<div class="w-full max-w-4xl mx-auto relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative bg-surface-dark border border-gray-800 rounded-2xl p-4 md:p-8 shadow-2xl backdrop-blur-xl">
+<div class="flex flex-col space-y-4 text-left">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-gray-700 flex-shrink-0 flex items-center justify-center text-xs text-gray-400">You</div>
+<div class="bg-gray-800/50 rounded-2xl rounded-tl-none px-6 py-4 text-gray-300 max-w-2xl text-sm md:text-base border border-gray-700/50">
+                                    Help me structure a literature review on the impact of micro-finance in Sub-Saharan Africa.
+                                </div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-orange-600 flex-shrink-0 flex items-center justify-center">
+<span class="material-icons-round text-white text-sm">auto_awesome</span>
+</div>
+<div class="bg-gray-800/80 rounded-2xl rounded-tl-none px-6 py-4 text-gray-200 max-w-2xl text-sm md:text-base shadow-lg border border-gray-700/50">
+<p class="mb-3"><span class="text-primary font-medium">Sankora AI:</span> Certainly. Here is a proposed structure for your literature review:</p>
+<ul class="list-disc list-inside space-y-2 text-gray-400">
+<li><strong class="text-gray-200">Historical Context:</strong> Evolution of micro-finance models in West Africa.</li>
+<li><strong class="text-gray-200">Economic Impact:</strong> Quantitative analysis of household income post-intervention.</li>
+<li><strong class="text-gray-200">Social Dynamics:</strong> Gender empowerment and community cohesion metrics.</li>
+<li><strong class="text-gray-200">Challenges:</strong> High interest rates and repayment sustainability.</li>
+</ul>
+<div class="mt-4 flex gap-2">
+<span class="text-xs px-2 py-1 bg-gray-700 rounded text-gray-400">Draft Section 1</span>
+<span class="text-xs px-2 py-1 bg-gray-700 rounded text-gray-400">Find Citations</span>
+</div>
+</div>
+</div>
+<div class="mt-4 relative">
+<input class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-gray-300 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Ask follow-up..." type="text"/>
+<button class="absolute right-2 top-2 p-1 bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors">
+<span class="material-icons-round text-lg">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-light dark:bg-[#121212]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-display font-semibold text-gray-900 dark:text-white mb-4">Research Challenges, Solved.</h2>
+<p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Whether you are studying local dynamics or global phenomena, Sankora adapts its knowledge base.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group relative overflow-hidden rounded-3xl bg-white dark:bg-surface-dark shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons-round text-9xl text-primary">public</span>
+</div>
+<div class="p-8 md:p-12 relative z-10">
+<div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center mb-6 text-primary">
+<span class="material-icons-round text-2xl">school</span>
+</div>
+<h3 class="text-2xl font-display font-semibold text-gray-900 dark:text-white mb-3">Academic Rigor</h3>
+<p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                            Maintain the highest standards of citation and methodology. Our AI is trained on peer-reviewed journals, ensuring hallucination-free referencing for your thesis.
+                        </p>
+<a class="inline-flex items-center text-primary font-medium hover:text-orange-600 transition-colors" href="#">
+                            Explore Methodology Tools <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-3xl bg-surface-dark dark:bg-black shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-800">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons-round text-9xl text-secondary">analytics</span>
+</div>
+<div class="p-8 md:p-12 relative z-10">
+<div class="w-12 h-12 bg-gray-800 rounded-2xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-icons-round text-2xl">language</span>
+</div>
+<h3 class="text-2xl font-display font-semibold text-white mb-3">Contextualized Analysis</h3>
+<p class="text-gray-400 mb-6 leading-relaxed">
+                            Specialized modules for regional studies, including deep support for African economic contexts, European regulatory frameworks, and global market dynamics.
+                        </p>
+<a class="inline-flex items-center text-secondary font-medium hover:text-orange-300 transition-colors" href="#">
+                            View Data Sources <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-dark text-white border-y border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-16 md:text-center">
+<span class="text-primary font-semibold tracking-wider uppercase text-sm">The Sankora Workflow</span>
+<h2 class="text-3xl md:text-5xl font-display mt-2">From First Thought to Final Defense</h2>
+</div>
+<div class="relative">
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-800 -translate-y-1/2 z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+<div class="group text-center md:pt-8">
+<div class="w-16 h-16 mx-auto bg-surface-dark border-2 border-gray-700 group-hover:border-primary rounded-full flex items-center justify-center mb-4 transition-colors duration-300 relative z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors">psychology</span>
+</div>
+<h4 class="text-lg font-semibold mb-2">1. Ideation</h4>
+<p class="text-sm text-gray-500">Topic selection &amp; research gap analysis.</p>
+</div>
+<div class="group text-center md:pb-8 md:pt-0">
+<div class="w-16 h-16 mx-auto bg-surface-dark border-2 border-gray-700 group-hover:border-primary rounded-full flex items-center justify-center mb-4 transition-colors duration-300 relative z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors">library_books</span>
+</div>
+<h4 class="text-lg font-semibold mb-2">2. Literature</h4>
+<p class="text-sm text-gray-500">Automated summaries &amp; synthesis matrix.</p>
+</div>
+<div class="group text-center md:pt-8">
+<div class="w-16 h-16 mx-auto bg-surface-dark border-2 border-gray-700 group-hover:border-primary rounded-full flex items-center justify-center mb-4 transition-colors duration-300 relative z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors">edit_note</span>
+</div>
+<h4 class="text-lg font-semibold mb-2">3. Drafting</h4>
+<p class="text-sm text-gray-500">Chapter structuring &amp; AI writing assist.</p>
+</div>
+<div class="group text-center md:pb-8 md:pt-0">
+<div class="w-16 h-16 mx-auto bg-surface-dark border-2 border-gray-700 group-hover:border-primary rounded-full flex items-center justify-center mb-4 transition-colors duration-300 relative z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors">fact_check</span>
+</div>
+<h4 class="text-lg font-semibold mb-2">4. Review</h4>
+<p class="text-sm text-gray-500">Plagiarism check &amp; argument logic scan.</p>
+</div>
+<div class="group text-center md:pt-8">
+<div class="w-16 h-16 mx-auto bg-surface-dark border-2 border-gray-700 group-hover:border-primary rounded-full flex items-center justify-center mb-4 transition-colors duration-300 relative z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors">campaign</span>
+</div>
+<h4 class="text-lg font-semibold mb-2">5. Defense</h4>
+<p class="text-sm text-gray-500">Viva prep &amp; presentation generator.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="py-24 bg-background-light dark:bg-[#1a1a1a] transition-colors">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-700">
+<img alt="Student researching with books and laptop" class="w-full h-auto object-cover opacity-90 hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxIwcM8AlSnimA-Rd-oQrsntU7q-KwmwW1Uy20FpkSxUH99eq2yN_ibysibywGS4JYGIstmpHitb-0bNUrXXrGmbdTtREjCb5OBYPd70RtlfVn2VEbkvLUNTUj3g_9QEpGqGbKD_p7zzMXP4OqvLqD2pEPCwTKDH4ayX3N9b4YMGVpE5Q5VfcB-uDqXX4jKpo_UPGhl78VwkIzQ02KdM1rTs3qMqgRwfAt3RtSxwqIzoWCapr-YY9j8Fs1LdAJfBMtPOW6eqHcWMc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+<div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 w-full">
+<div class="flex items-center gap-3">
+<div class="h-2 w-2 bg-green-400 rounded-full animate-pulse"></div>
+<span class="text-white text-sm font-medium">Analyzing 150+ PDFs...</span>
+</div>
+<div class="w-full bg-gray-600/50 rounded-full h-1.5 mt-3">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<div class="inline-block p-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg mb-4">
+<span class="material-icons-round text-primary text-xl">upload_file</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white mb-6">
+                            Instant Knowledge Extraction
+                        </h2>
+<p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            Upload your entire bibliography. Sankora doesn't just read; it understands context. Ask questions across 50 papers simultaneously and get answers with direct page citations.
+                        </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start">
+<span class="material-icons-round text-primary mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">Semantic search across multiple documents</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-round text-primary mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">Auto-generated literature matrices</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-round text-primary mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-300">Conflict detection between authors</span>
+</li>
+</ul>
+<button class="text-gray-900 dark:text-white font-semibold border-b-2 border-primary hover:text-primary transition-colors pb-1">
+                            See how it works
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="py-24 bg-background-dark text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+<div class="lg:w-1/2">
+<div class="relative rounded-2xl bg-surface-dark border border-gray-800 p-8 shadow-2xl">
+<div class="flex gap-2 mb-6 border-b border-gray-800 pb-4">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+</div>
+<div class="space-y-4 font-mono text-sm text-gray-400">
+<p><span class="text-primary">1.</span> <span class="text-purple-400">Introduction</span></p>
+<p class="pl-4 text-gray-500">The rapid urbanization in Lagos presents unique challenges...</p>
+<div class="bg-gray-800/50 p-3 rounded border-l-2 border-primary">
+<p class="text-xs text-gray-300 italic mb-1">Suggestion:</p>
+<p class="text-white">Consider strengthening this argument by citing Adebayo (2019) regarding infrastructural deficits.</p>
+<div class="mt-2 flex gap-2">
+<button class="text-xs bg-primary text-white px-2 py-1 rounded hover:bg-opacity-80">Accept</button>
+<button class="text-xs bg-gray-700 text-white px-2 py-1 rounded hover:bg-gray-600">Dismiss</button>
+</div>
+</div>
+<p><span class="text-primary">2.</span> <span class="text-purple-400">Methodology</span></p>
+<p class="pl-4 text-gray-500">A mixed-methods approach was utilized...</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<div class="inline-block p-2 bg-gray-800 rounded-lg mb-4">
+<span class="material-icons-round text-secondary text-xl">auto_fix_high</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+                            Your Personal Editor-in-Chief
+                        </h2>
+<p class="text-lg text-gray-400 mb-6 leading-relaxed">
+                            Writer's block is a thing of the past. Use our distraction-free editor that suggests improvements, checks for logical flow, and ensures your tone remains strictly academic.
+                        </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start">
+<span class="material-icons-round text-secondary mr-3 mt-1">star</span>
+<span class="text-gray-300">APA, MLA, Chicago &amp; Harvard style formatting</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-round text-secondary mr-3 mt-1">star</span>
+<span class="text-gray-300">Tone consistency checker</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-round text-secondary mr-3 mt-1">star</span>
+<span class="text-gray-300">Paraphrasing tool for clarity</span>
+</li>
+</ul>
+<button class="px-6 py-3 border border-gray-600 hover:border-white rounded-lg text-white transition-all">
+                            Try the Editor
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-primary bg-opacity-5 dark:bg-opacity-10">
+<div class="max-w-4xl mx-auto px-4 text-center">
+<span class="material-icons-round text-5xl text-primary mb-6">format_quote</span>
+<blockquote class="text-2xl md:text-3xl font-display font-medium text-gray-900 dark:text-white mb-8 leading-normal">
+                "Sankora cut my literature review time in half. The ability to visualize connections between papers gave me insights I would have missed manually."
+            </blockquote>
+<div class="flex items-center justify-center gap-4">
+<img alt="Researcher portrait" class="w-12 h-12 rounded-full object-cover border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn-d35awkuCz8E-20BqfvH79mT8cYbU4z_kXXSOP-AzMWdEIKiwG54Ka3WP_OHJVV8CdjIa-qAAX5aSZxfqfNH877PU2QNsB0vvbFeDtK7Xsvv5gLqFo2JGktGnNXDQ__7eLaVKjmny5ZDP0MbC2jZUwEOHXhWfofvuFdUzPirL5gJFlu4FFSFHY9K0DZPyBqi_GQjspJ9DD2bDS7vXQxRZN-oOqDVJt8Uvuj8Fuk0Kif7pz6m8-KPDFy4m2hzwxM4Bj5JD_7vSnQ"/>
+<div class="text-left">
+<div class="font-bold text-gray-900 dark:text-white">Dr. Amina Diop</div>
+<div class="text-sm text-gray-600 dark:text-gray-400">PhD Candidate, University of Cape Town</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-dark relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+<h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-6">Ready to defend with confidence?</h2>
+<p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Join 10,000+ researchers using Sankora to elevate their academic work.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="px-8 py-4 bg-primary text-white font-bold rounded-full hover:bg-opacity-90 transition-all shadow-lg shadow-primary/40 text-lg">
+                    Commencer maintenant
+                </button>
+<button class="px-8 py-4 bg-white text-gray-900 font-bold rounded-full hover:bg-gray-100 transition-all text-lg">
+                    View Pricing
+                </button>
+</div>
+<p class="mt-6 text-sm text-gray-500">No credit card required for 7-day trial.</p>
+</div>
+</section>
+<footer class="bg-black text-gray-400 py-12 border-t border-gray-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+<div class="col-span-1 md:col-span-1">
+<span class="text-2xl font-display font-bold text-white mb-4 block">Sankora</span>
+<p class="text-sm leading-relaxed">Empowering the next generation of thought leaders with ethical AI.</p>
+</div>
+<div>
+<h5 class="text-white font-semibold mb-4">Product</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Integrations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Changelog</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-semibold mb-4">Resources</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Reference</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Academy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-semibold mb-4">Company</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">About</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+<p>© 2023 Sankora AI. All rights reserved.</p>
+<div class="flex space-x-6 mt-4 md:mt-0">
+<a class="hover:text-white transition-colors" href="#">Privacy</a>
+<a class="hover:text-white transition-colors" href="#">Terms</a>
+<a class="hover:text-white transition-colors" href="#">Cookies</a>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>
